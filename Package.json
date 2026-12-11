@@ -3,9 +3,9 @@
   "name": "gold-t-g-gate",
   "version": "1.0.0",
   "description": "PNG Online Earning Platform",
-  "main": "server.js",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node app.js"
   },
   "engines": {
     "node": "22.x"
