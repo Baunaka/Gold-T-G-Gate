@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Promotions - Gold T G Gate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>GOLD T G GATE</h1>
+  <p>Monthly Promotions Centre</p>
+</header>
+
+<main>
+  <section class="dashboard">
+    <h2>Monthly Promotions</h2>
+    <p>Discover platform announcements and monthly activities.</p>
+
+    <div class="features">
+      <div>
+        <h3>Member Appreciation</h3>
+        <p>Updates about member activities and announcements.</p>
+      </div>
+
+      <div>
+        <h3>Learning Challenge</h3>
+        <p>Take part in approved learning and skills activities.</p>
+      </div>
+
+      <div>
+        <h3>Community Spotlight</h3>
+        <p>Recognising useful contributions from our community.</p>
+      </div>
+    </div>
+
+    <p><strong>Coming soon:</strong> Official promotions will be announced when the platform is ready.</p>
+
+    <p><strong>Demo notice:</strong> No cash prizes or financial returns are currently offered.</p>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+  </section>
+</main>
+
+</body>
+</html>
