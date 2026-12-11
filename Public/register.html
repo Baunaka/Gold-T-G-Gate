@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Gold T G Gate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>GOLD T G GATE</h1>
+  <p>Create Your Member Account</p>
+</header>
+
+<main>
+  <section class="dashboard">
+    <h2>Free Registration</h2>
+
+    <form id="registerForm">
+      <label>Full Name</label>
+      <input type="text" id="fullName"
+        placeholder="Enter full name" required>
+
+      <label>PNG Phone Number</label>
+      <input type="tel" id="phone"
+        placeholder="+675..." required>
+
+      <label>Password</label>
+      <input type="password" id="password"
+        minlength="10" placeholder="At least 10 characters" required>
+
+      <label>Referral Code (Optional)</label>
+      <input type="text" id="referral"
+        placeholder="Enter referral code">
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="registerStatus"></p>
+    <p>Registration is free.</p>
+  </section>
+</main>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("registerStatus")
+    .textContent =
+    "Registration interface ready. Secure server registration will be connected next.";
+});
+</script>
+
+</body>
+</html>
