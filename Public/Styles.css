@@ -1,0 +1,97 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: #ffffff;
+}
+
+header {
+  background: linear-gradient(135deg, #171717, #3b2a08);
+  color: #e8bd54;
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 2px solid #c69b35;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #eeeeee;
+}
+
+main {
+  width: 92%;
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+.welcome,
+.dashboard {
+  background: #1c1c1c;
+  border: 1px solid #8b6a22;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: #e8bd54;
+}
+
+.currency {
+  color: #e8bd54;
+  font-weight: bold;
+}
+
+.balance {
+  background: #292216;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.balance h2 {
+  font-size: 30px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.features div {
+  background: #292929;
+  border: 1px solid #72591f;
+  border-radius: 8px;
+  padding: 18px 10px;
+  text-align: center;
+  color: #f2d58c;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
