@@ -43,6 +43,9 @@ app.use(session({
 app.use(express.static(path.join(__dirname, "public")));
 
 async function initializeDatabase() {
+  await pool.query("SELECT NOW()");
+  console.log("PostgreSQL database connected successfully.");
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS members (
       id SERIAL PRIMARY KEY,
