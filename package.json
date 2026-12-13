@@ -2,17 +2,14 @@
 {
   "name": "gold-t-g-gate",
   "version": "1.0.0",
-  "description": "PNG Online Earning Platform",
-  "main": "app.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node server.js"
   },
   "engines": {
     "node": "22.x"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "express": "^4.21.2",
-    "pg": "^8.13.1"
+    "express": "^4.21.2"
   }
 }
