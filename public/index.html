@@ -10,49 +10,79 @@
 </head>
 <body>
 
-  <header>
-    <h1>GOLD T G GATE</h1>
-    <p>PNG Digital Earning Platform</p>
-  </header>
+<header>
+  <h1>GOLD T G GATE</h1>
+  <p>PNG Digital Advertising & Task Platform</p>
+</header>
 
-  <main>
+<main>
+  <p id="status">Checking platform connection...</p>
+  <p id="message" role="status"></p>
+
+  <section id="authSection">
+    <h2>Welcome to Gold T G Gate</h2>
+    <p>Create an account or log in to continue.</p>
+
+    <h3>Create Account</h3>
+    <form id="registerForm">
+      <input name="fullName" placeholder="Full name" required>
+      <input name="phone" type="tel" placeholder="Phone number" required>
+      <input name="password" type="password"
+        placeholder="Password (at least 10 characters)"
+        minlength="10" required>
+      <input name="referral" placeholder="Referral code (optional)">
+      <button type="submit">Register</button>
+    </form>
+
+    <hr>
+
+    <h3>Member Login</h3>
+    <form id="loginForm">
+      <input name="phone" type="tel" placeholder="Phone number" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button type="submit">Log In</button>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden>
     <section class="welcome">
-      <h2>Welcome to Gold T G Gate</h2>
-      <p>Your gateway to digital opportunities in Papua New Guinea.</p>
-      <p class="currency">Currency: PGK (Kina)</p>
+      <h2>Welcome, <span id="memberName">Member</span></h2>
+      <p>Your Gold T G Gate dashboard.</p>
+      <p>Currency: PGK (Kina)</p>
     </section>
 
     <section class="dashboard">
       <h2>Member Dashboard</h2>
       <div class="balance">
-        <p>Demo Wallet Balance</p>
-        <h2>K 0.00</h2>
+        <p>Wallet Balance</p>
+        <h2 id="walletBalance">K 0.00</h2>
       </div>
 
-      
-<div class="features">
-  <div>VIP Membership</div>
-  <div>Daily Rewards</div>
-  <div>Online Tasks</div>
-  <div>Referral Bonuses</div>
-  <div>PGK Wallet</div>
-  <div>Withdrawals</div>
+      <div class="features">
+        <div>VIP Membership</div>
+        <div>Daily Rewards</div>
+        <div>Online Tasks</div>
+        <div>Referral Bonuses</div>
+        <div>PGK Wallet</div>
+        <div>Withdrawals</div>
+        <div>Advertiser Campaigns</div>
+        <div>Product Marketplace</div>
+        <div>Affiliate Links</div>
+        <div>Sponsored Tasks</div>
+        <div>Completed Tasks</div>
+        <div>Verified Commissions</div>
+      </div>
+    </section>
 
-  <div>Advertiser Campaigns</div>
-  <div>Product Marketplace</div>
-  <div>Affiliate Links</div>
-  <div>Sponsored Tasks</div>
-  <div>Completed Tasks</div>
-  <div>Verified Commissions</div>
-</div>
-</section>
+    <button id="logoutBtn" type="button">Log Out</button>
+  </section>
 </main>
 
+<footer>
+  <p>Gold T G Gate © 2026</p>
+  <p>Demonstration platform – no real payments yet.</p>
+</footer>
 
-  <footer>
-    <p>Gold T G Gate © 2026</p>
-    <p>Demonstration platform – no real payments yet.</p>
-  </footer>
 <script src="app.js"></script>
 </body>
-</html><p id="status">Checking platform connection...</p>
+</html>
