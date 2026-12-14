@@ -7,8 +7,10 @@ const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
+app.set("trust proxy", 1);
+
+const PORT = process.env.PORT || 3000;
 if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET) {
   throw new Error("DATABASE_URL and SESSION_SECRET are required.");
 }
