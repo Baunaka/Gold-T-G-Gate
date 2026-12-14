@@ -74,12 +74,13 @@ async function showDashboard(member) {
   await loadWallet();
 }
 
-async function loadWallet() {
+
+
 
 async function loadWallet() {
   try {
-    const data = await api("/me");
-    const balance = data.member?.balance_pgk ?? 0;
+    const data = await api("/wallet");
+    const balance = data.balance_pgk ?? data.wallet?.balance_pgk ?? 0;
 
     document.getElementById("walletBalance").textContent =
       money(balance);
@@ -87,6 +88,7 @@ async function loadWallet() {
     showMessage("Could not load wallet. Please refresh.", "error");
   }
 }
+
 
 
 // REGISTER
