@@ -75,17 +75,19 @@ async function showDashboard(member) {
 }
 
 async function loadWallet() {
+
+async function loadWallet() {
   try {
-    const data = await api("/wallet");
-    const balance =
-      data.wallet?.balance ?? data.balance ?? 0;
+    const data = await api("/me");
+    const balance = data.member?.balance_pgk ?? 0;
 
     document.getElementById("walletBalance").textContent =
       money(balance);
   } catch (error) {
-    showMessage(error.message, "error");
+    showMessage("Could not load wallet. Please refresh.", "error");
   }
 }
+
 
 // REGISTER
 document.getElementById("registerForm")
