@@ -76,18 +76,21 @@ async function showDashboard(member) {
 
 
 
-
 async function loadWallet() {
   try {
     const data = await api("/wallet");
-    const balance = data.balance_pgk ?? data.wallet?.balance_pgk ?? 0;
+
+    const balance = data.balance ?? 0;
 
     document.getElementById("walletBalance").textContent =
       money(balance);
   } catch (error) {
+    console.error("Wallet error:", error);
     showMessage("Could not load wallet. Please refresh.", "error");
   }
 }
+
+
 
 
 
