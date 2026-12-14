@@ -10,77 +10,169 @@
 </head>
 <body>
 
-<header>
-  <h1>GOLD T G GATE</h1>
-  <p>PNG Digital Advertising & Task Platform</p>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">G</span>
+    <div>
+      <h1>GOLD T G GATE</h1>
+      <p>Digital Opportunities Platform</p>
+    </div>
+  </div>
+  <button id="logoutBtn" class="secondary-btn hidden">Logout</button>
 </header>
 
-<main>
-  <p id="status">Checking platform connection...</p>
-  <p id="message" role="status"></p>
+<main class="container">
 
-  <section id="authSection">
+  <!-- WELCOME -->
+  <section id="welcomeSection" class="welcome-card">
     <h2>Welcome to Gold T G Gate</h2>
-    <p>Create an account or log in to continue.</p>
-
-    <h3>Create Account</h3>
-    <form id="registerForm">
-      <input name="fullName" placeholder="Full name" required>
-      <input name="phone" type="tel" placeholder="Phone number" required>
-      <input name="password" type="password"
-        placeholder="Password (at least 10 characters)"
-        minlength="10" required>
-      <input name="referral" placeholder="Referral code (optional)">
-      <button type="submit">Register</button>
-    </form>
-
-    <hr>
-
-    <h3>Member Login</h3>
-    <form id="loginForm">
-      <input name="phone" type="tel" placeholder="Phone number" required>
-      <input name="password" type="password" placeholder="Password" required>
-      <button type="submit">Log In</button>
-    </form>
+    <p>Connect with genuine advertising campaigns and affiliate opportunities.</p>
+    <p class="notice">
+      Rewards depend on verified work and confirmed advertiser or partner funding.
+      Earnings are not guaranteed.
+    </p>
   </section>
 
-  <section id="dashboard" hidden>
-    <section class="welcome">
-      <h2>Welcome, <span id="memberName">Member</span></h2>
-      <p>Your Gold T G Gate dashboard.</p>
-      <p>Currency: PGK (Kina)</p>
+  <!-- AUTHENTICATION -->
+  <section id="authSection" class="auth-grid">
+    <div class="panel">
+      <h2>Create Member Account</h2>
+      <form id="registerForm">
+        <label>Full name</label>
+        <input id="registerName" type="text" required maxlength="120"
+          placeholder="Enter your full name">
+
+        <label>Phone number</label>
+        <input id="registerPhone" type="tel" required
+          placeholder="Enter your phone number">
+
+        <label>Password</label>
+        <input id="registerPassword" type="password" required minlength="8"
+          placeholder="At least 8 characters">
+
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Member Login</h2>
+      <form id="loginForm">
+        <label>Phone number</label>
+        <input id="loginPhone" type="tel" required
+          placeholder="Enter your phone number">
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" required
+          placeholder="Enter your password">
+
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <p id="message" class="message" role="status"></p>
+
+  <!-- MEMBER DASHBOARD -->
+  <section id="dashboardSection" class="hidden">
+
+    <div class="dashboard-heading">
+      <div>
+        <p class="eyebrow">MEMBER DASHBOARD</p>
+        <h2>Welcome, <span id="memberName">Member</span></h2>
+        <p id="memberPhone"></p>
+      </div>
+      <span class="status-label">Account Active</span>
+    </div>
+
+    <!-- WALLET -->
+    <div class="wallet-card">
+      <p>Available Wallet Balance</p>
+      <h2 id="walletBalance">K0.00</h2>
+      <p>PGK • Papua New Guinea Kina</p>
+      <div class="wallet-actions">
+        <button id="depositBtn" class="secondary-btn">Deposit information</button>
+        <button id="withdrawBtn" class="secondary-btn">Withdrawal request</button>
+      </div>
+      <p class="small-note">
+        Payment and withdrawal functions are currently demonstration-only.
+      </p>
+    </div>
+
+    <!-- DASHBOARD NAVIGATION -->
+    <div class="section-heading">
+      <h2>Platform Services</h2>
+      <p>Choose a service below.</p>
+    </div>
+
+    <div class="feature-grid">
+      <button class="feature-card" data-page="tasks">
+        <span>📋</span>
+        <strong>Online Tasks</strong>
+        <small>View tasks and submit proof</small>
+      </button>
+
+      <button class="feature-card" data-page="affiliate">
+        <span>🔗</span>
+        <strong>Affiliate Marketing</strong>
+        <small>Campaigns and personal links</small>
+      </button>
+
+      <button class="feature-card" data-page="vip">
+        <span>⭐</span>
+        <strong>VIP Membership</strong>
+        <small>View membership information</small>
+      </button>
+
+      <button class="feature-card" data-page="referrals">
+        <span>👥</span>
+        <strong>Referrals</strong>
+        <small>Invite tracking</small>
+      </button>
+
+      <button class="feature-card" data-page="advertiser">
+        <span>📢</span>
+        <strong>Advertisers</strong>
+        <small>Submit advertising campaigns</small>
+      </button>
+
+      <button class="feature-card" data-page="transactions">
+        <span>💳</span>
+        <strong>Transactions</strong>
+        <small>View wallet activity</small>
+      </button>
+
+      <button class="feature-card" data-page="notifications">
+        <span>🔔</span>
+        <strong>Notifications</strong>
+        <small>Account updates</small>
+      </button>
+
+      <button class="feature-card" data-page="support">
+        <span>🎧</span>
+        <strong>Customer Support</strong>
+        <small>Send a support request</small>
+      </button>
+
+      <button class="feature-card admin-only hidden" data-page="admin">
+        <span>🛡️</span>
+        <strong>Admin Dashboard</strong>
+        <small>Platform management</small>
+      </button>
+    </div>
+
+    <!-- SERVICE CONTENT -->
+    <section id="serviceSection" class="panel hidden">
+      <button id="backBtn" class="secondary-btn">← Back to Dashboard</button>
+      <h2 id="pageTitle">Service</h2>
+      <div id="pageContent"></div>
     </section>
 
-    <section class="dashboard">
-      <h2>Member Dashboard</h2>
-      <div class="balance">
-        <p>Wallet Balance</p>
-        <h2 id="walletBalance">K 0.00</h2>
-      </div>
-
-      <div class="features">
-        <div>VIP Membership</div>
-        <div>Daily Rewards</div>
-        <div>Online Tasks</div>
-        <div>Referral Bonuses</div>
-        <div>PGK Wallet</div>
-        <div>Withdrawals</div>
-        <div>Advertiser Campaigns</div>
-        <div>Product Marketplace</div>
-        <div>Affiliate Links</div>
-        <div>Sponsored Tasks</div>
-        <div>Completed Tasks</div>
-        <div>Verified Commissions</div>
-      </div>
-    </section>
-
-    <button id="logoutBtn" type="button">Log Out</button>
   </section>
 </main>
 
 <footer>
-  <p>Gold T G Gate © 2026</p>
-  <p>Demonstration platform – no real payments yet.</p>
+  <p>© 2026 Gold T G Gate. All rights reserved.</p>
+  <p>Advertising and affiliate opportunities are subject to verification and partner terms.</p>
 </footer>
 
 <script src="app.js"></script>
