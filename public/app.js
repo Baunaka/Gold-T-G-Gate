@@ -90,7 +90,6 @@ async function showDashboard(member) {
 
 
 
-
 async function loadWallet() {
   try {
     const data = await api("/wallet");
@@ -104,7 +103,11 @@ async function loadWallet() {
 
   } catch (error) {
     console.error("Wallet error:", error);
-    showMessage("Could not load wallet. Please refresh.", "error");
+
+    showMessage(
+      "Wallet error: " + error.message,
+      "error"
+    );
   }
 }
 
