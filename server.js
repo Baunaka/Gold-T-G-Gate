@@ -67,7 +67,10 @@ async function initializeDatabase() {
       member_id INTEGER PRIMARY KEY REFERENCES members(id),
       balance NUMERIC(12,2) DEFAULT 0
     );
-
+await pool.query(`
+  ALTER TABLE wallets
+  ADD COLUMN IF NOT EXISTS balance NUMERIC(12,2) DEFAULT 0
+`);
     CREATE TABLE IF NOT EXISTS wallet_transactions (
       id SERIAL PRIMARY KEY,
       member_id INTEGER REFERENCES members(id),
