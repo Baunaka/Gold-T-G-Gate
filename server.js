@@ -299,9 +299,18 @@ app.get("/api/wallet", requireLogin, async (req, res) => {
       [req.session.memberId]
     );
 
-    res.json({ balance: result.rows[0]?.balance || 0, currency: "PGK" });
+    res.json({
+      balance: Number(result.rows[0]?.balance ?? 0),
+      currency: "PGK"
+    });
+
   } catch (error) {
-    res.status(500).json({ error: "Could not load wallet." });
+    console.error("WALLET DATABASE ERROR:", error);
+
+    res.status(500).json({
+      error: "Could not load wallet.",
+      details: error.message
+    });
   }
 });
 
