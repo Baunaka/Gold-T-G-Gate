@@ -27,10 +27,24 @@ function money(value) {
 
 function showMessage(text, type = "success") {
   if (!message) return;
+
   message.textContent = text;
-  message.className = type;
-  message.classList.remove("hidden");
+  message.className = "message " + type;
+
+  if (!text) {
+    message.classList.add("hidden");
+  } else {
+    message.classList.remove("hidden");
+  }
 }
+
+function clearMessage() {
+  if (!message) return;
+
+  message.textContent = "";
+  message.className = "message hidden";
+}
+
 
 async function api(endpoint, options = {}) {
   const response = await fetch(API + endpoint, {
