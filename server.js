@@ -169,9 +169,9 @@ async function initializeDatabase() {
     );
   `);
   await pool.query(`
-    ALTER TABLE wallets
-    ADD COLUMN IF NOT EXISTS balance NUMERIC(12,2) DEFAULT 0
-  `);
+  ALTER TABLE public.wallets
+  ADD COLUMN IF NOT EXISTS balance NUMERIC(12,2) NOT NULL DEFAULT 0
+`);
   console.log("Database tables initialized.");
 }
 
