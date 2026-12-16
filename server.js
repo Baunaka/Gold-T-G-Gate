@@ -171,7 +171,10 @@ await pool.query(`
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
   `);
-
+  await pool.query(`
+    ALTER TABLE wallets
+    ADD COLUMN IF NOT EXISTS balance NUMERIC(12,2) DEFAULT 0
+  `);
   console.log("Database tables initialized.");
 }
 
