@@ -172,6 +172,17 @@ async function initializeDatabase() {
   ALTER TABLE public.wallets
   ADD COLUMN IF NOT EXISTS balance NUMERIC(12,2) NOT NULL DEFAULT 0
 `);
+  const adminPhone = process.env.ADMIN_PHONE;
+
+if (adminPhone) {
+  await pool.query(
+    `UPDATE members
+     SET role = 'admin'
+     WHERE phone = $1`,
+    [adminPhone.trim()]
+  );
+  console.log("Administrator account checked.");
+}
   console.log("Database tables initialized.");
 }
 
